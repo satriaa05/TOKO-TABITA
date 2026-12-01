@@ -58,6 +58,13 @@ return [
             'route' => 'admin.audit-logs.index',
         ],
 
+        ['type' => 'section', 'label' => 'Keamanan'],
+
+        [
+            'type' => 'item', 'label' => 'Security Audit', 'icon' => 'bi-shield-check',
+            'route' => 'security.dashboard',
+        ],
+
         ['type' => 'section', 'label' => 'Tampilan'],
 
         [
@@ -146,6 +153,13 @@ return [
             'type' => 'item', 'label' => 'Kategori', 'icon' => 'bi-tags',
             'route' => null,
             'soon' => true,
+        ],
+
+        ['type' => 'section', 'label' => 'Keamanan'],
+
+        [
+            'type' => 'item', 'label' => 'Security Audit', 'icon' => 'bi-shield-check',
+            'route' => 'security.dashboard',
         ],
 
         ['type' => 'section', 'label' => 'Pengaturan'],

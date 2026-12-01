@@ -2,7 +2,7 @@
 
 > Tanggal: 18 November 2026  
 > Perintah (dengan GD): `& 'C:\Users\LENOVO\php-8.5-gd\php.exe' artisan test` di **PowerShell** — PHP **8.5.12 + GD aktif**.  
-> Hasil terakhir (19 November 2026): **189 test · 189 passed · 0 skipped · 917 assertions**  
+> Hasil terakhir (19 November 2026): **195 test · 195 passed · 0 skipped · 945 assertions**  
 > (mencakup state machine pembayaran, default-deny permission, dan audit log)
 
 ---
@@ -11,7 +11,7 @@
 
 | Status | Jumlah | Keterangan |
 |---|---|---|
-| **PASS** | 189 | Semua test otomatis yang dijalankan lolos (dengan GD aktif) |
+| **PASS** | 195 | Semua test otomatis yang dijalankan lolos (dengan GD aktif) |
 | **FAIL** | 0 | Tidak ada test yang gagal |
 | **SKIPPED** | 0 | Tidak ada test yang diskip setelah GD diaktifkan |
 | **BLOCKED** | 6 skenario live | Butuh kredensial Midtrans/Biteship/Resend; peta gratis sudah aktif |
@@ -109,7 +109,7 @@ php artisan view:clear
 Ringkasan akhir akan muncul seperti:
 
 ```
-Tests: 189 passed (917 assertions)
+Tests: 195 passed (945 assertions)
 ```
 
 ---
@@ -240,4 +240,25 @@ tetapi tidak lagi ditampilkan ke pembeli di checkout.
 > agar permission dan rekening default terisi.
 
 > QRIS live tetap **BLOCKED** sampai kredensial Midtrans diisi.
+
+---
+
+## 13. Web Security Audit & Bug Hunter (1 Desember 2026) — PASS
+
+| Komponen | Status | Bukti |
+|---|---|---|
+| Dashboard dark, score, statistik, grafik, riwayat | **PASS** | `security/dashboard.blade.php`, `SecurityAuditTest` |
+| Permission `security.scan` (Admin berizin & Owner) | **PASS** | `PermissionSeeder`, `SecurityAuditTest` |
+| Target verification (self auto-verify & token file) | **PASS** | `SecurityAuditTest` (2 test) |
+| Scan engine 5 modul + full audit, non-destruktif | **PASS** | `SecurityScanService`, 5 check classes |
+| Temuan dengan bukti aman & rekomendasi OWASP | **PASS** | `SecurityScanFinding` |
+| Progres terminal real-time + Stop Scan | **PASS** | `scans.logs`, `security/scan-show.blade.php` |
+| Retest otomatis & status temuan | **PASS** | `SecurityAuditTest` |
+| PDF report via DomPDF di disk privat | **PASS** | `SecurityReportService`, `security/report.blade.php` |
+| Audit log setiap aktivitas | **PASS** | `AuditLog` di service/controller |
+
+Test baru: `tests/Feature/Security/SecurityAuditTest.php` (6 test).
+Total: **195 test / 945 assertions**.
+
+Panduan: `docs/PANDUAN-SECURITY-AUDIT.md`.
 

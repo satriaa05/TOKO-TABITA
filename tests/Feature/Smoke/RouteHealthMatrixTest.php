@@ -237,6 +237,12 @@ class RouteHealthMatrixTest extends TestCase
             'metode pembayaran' => '/owner/pembayaran-metode',
             'tambah metode pembayaran' => '/owner/pembayaran-metode/create',
             'edit metode pembayaran' => '/owner/pembayaran-metode/1/edit',
+            'security dashboard' => '/security',
+            'security targets' => '/security/targets',
+            'security scan form' => '/security/targets/1/scan',
+            'security scan detail' => '/security/scans/1',
+            'security scan logs' => '/security/scans/1/logs',
+            'security scan report' => '/security/scans/1/report',
         ];
     }
 

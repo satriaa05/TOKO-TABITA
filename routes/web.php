@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PromotionController;
+use App\Http\Controllers\Admin\SecurityScanController;
 use App\Http\Controllers\Admin\ShipmentController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\GoogleAuthController;
@@ -305,6 +306,32 @@ Route::middleware(['auth', 'active'])->group(function () {
                 ->middleware('permission:media.manage')->name('media.reorder');
             Route::delete('foto/{media}', [MediaController::class, 'destroy'])
                 ->middleware('permission:media.manage')->name('media.destroy');
+        });
+
+    /*
+    |----------------------------------------------------------------------
+    | WEB SECURITY AUDIT & BUG HUNTER
+    |----------------------------------------------------------------------
+    | Hanya admin/owner dengan permission security.scan. Target wajib
+    | terverifikasi & scan dibatasi non-destruktif.
+    */
+    Route::middleware(['role:admin,owner', 'permission:security.scan', 'throttle:30,1'])
+        ->prefix('security')
+        ->name('security.')
+        ->group(function () {
+            Route::get('/', [SecurityScanController::class, 'dashboard'])->name('dashboard');
+            Route::get('targets', [SecurityScanController::class, 'targets'])->name('targets');
+            Route::post('targets', [SecurityScanController::class, 'storeTarget'])->name('targets.store');
+            Route::post('targets/{target}/verify', [SecurityScanController::class, 'verifyTarget'])->name('targets.verify');
+
+            Route::get('targets/{target}/scan', [SecurityScanController::class, 'createScan'])->name('scans.create');
+            Route::post('targets/{target}/scan', [SecurityScanController::class, 'startScan'])->name('scans.store');
+            Route::get('scans/{scan}', [SecurityScanController::class, 'show'])->name('scans.show');
+            Route::get('scans/{scan}/logs', [SecurityScanController::class, 'logs'])->name('scans.logs');
+            Route::post('scans/{scan}/stop', [SecurityScanController::class, 'stop'])->name('scans.stop');
+            Route::post('scans/{scan}/retest', [SecurityScanController::class, 'retest'])->name('scans.retest');
+            Route::get('scans/{scan}/report', [SecurityScanController::class, 'report'])->name('scans.report');
+            Route::post('findings/{finding}/status', [SecurityScanController::class, 'updateFinding'])->name('findings.status');
         });
 
     /*

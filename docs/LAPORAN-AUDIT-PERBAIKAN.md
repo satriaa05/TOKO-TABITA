@@ -305,7 +305,7 @@ Tersimpan di `docs/screenshots/`:
 - Route `admin.audit-logs.index` didaftarkan dengan `permission:reports.view` (Owner bypass),
   tersedia di navigasi Admin & Owner.
 - Test baru: `PaymentStateMachineTest` (6) + `PermissionDefaultDenyTest` (4).
-  Total **189 test / 917 assertions**.
+  Total **195 test / 945 assertions**.
 
 ### N. Ongkir otomatis & promo Owner/Admin (20 Nov 2026)
 - UI **Cek Ongkir** dan teks penjelasannya di checkout dihapus. Kode pos tetap dikirim form;
@@ -319,7 +319,7 @@ Tersimpan di `docs/screenshots/`:
 - Harga promo tampil dengan coretan harga lama di home, katalog, detail produk, wishlist,
   keranjang, dan checkout. Diskon per baris dihitung server, bukan dari browser.
 - Endpoint `/ongkir/cek` tidak dihapus agar test/internal tetap bekerja, tapi tidak ditampilkan.
-- Test baru: `PromotionTest` (3), `ShippingSettingsTest` (2). Total **189 test / 917 assertions**.
+- Test baru: `PromotionTest` (3), `ShippingSettingsTest` (2). Total **195 test / 945 assertions**.
 
 ### O. Metode pembayaran & geocoding instan (20 Nov 2026)
 - Tanda tangan di invoice dihapus; label lokasi scan diperjelas.
@@ -331,7 +331,18 @@ Tersimpan di `docs/screenshots/`:
 - Geocoding Grab Instan: string asal dinormalisasi, fallback koordinat toko Semarang,
   error dibedakan asal/tujuan. Test order instant memastikan `origin_coordinate` &
   `destination_coordinate` dikirim ke Biteship.
-- Test baru: `PaymentChannelCrudTest` (4), `TrackingTest` (1). Total **189 test / 917 assertions**.
+- Test baru: `PaymentChannelCrudTest` (4), `TrackingTest` (1). Total **195 test / 945 assertions**.
+
+### P. Web Security Audit & Bug Hunter (1 Des 2026)
+- Modul baru dengan dashboard dark (navy/hijau), score 0-100, statistik severity, grafik, riwayat.
+- Tabel baru: `security_scan_targets`, `security_scans`, `security_scan_findings`, `security_scan_logs`.
+- Permission `security.scan`; route `role:admin,owner` + `permission` + `throttle`.
+- Verifikasi target: auto untuk host `APP_URL`, token file `.well-known/...` untuk eksternal; IP/localhost ditolak.
+- Engine modular: Reconnaissance, Web Application, Database, Security Configuration, Laravel Specific.
+- Semua pemeriksaan non-destruktif (GET/HEAD, static config, payload refleksi jinak), tanpa brute force/DoS.
+- Evidence di-redact; tidak menyimpan password/token/API key/email/telepon/.env.
+- Progres terminal di-polling, Stop Scan, retest dengan `parent_scan_id`, PDF DomPDF di disk privat.
+- Test baru `SecurityAuditTest` (6). Total **195 test / 945 assertions**.
 
 ---
 

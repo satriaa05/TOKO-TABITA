@@ -198,7 +198,7 @@ tests/Feature/... (lihat daftar di bagian 4)
 cd "C:\Users\LENOVO\Documents\TOKO TABITA"
 php -v                       # harus 8.5.x
 npm run build                # sudah pernah dijalankan; public/build ada
-php artisan test             # 189 passed, 917 assertions
+php artisan test             # 195 passed, 945 assertions
 php artisan view:clear
 php artisan serve
 npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhook
@@ -260,7 +260,7 @@ npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhoo
 - Scheduler `payments:sync-pending` menutup celah webhook yang tidak sampai.
 - Permission default-deny; Admin tanpa `role_permissions` tidak mendapat akses.
 - Jejak Audit tersedia di `/admin/audit-log` untuk Admin & Owner.
-- Test: **189 passed / 917 assertions**.
+- Test: **195 passed / 945 assertions**.
 
 ---
 
@@ -285,5 +285,17 @@ npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhoo
 - Owner bisa tambah/edit/hapus semua metode pembayaran di menu **Metode Pembayaran**.
 - Grab Instan tidak lagi error geocoding di area Semarang: ada fallback koordinat toko
   dan string asal yang dinormalisasi.
-- Test: **189 passed / 917 assertions**.
+- Test: **195 passed / 945 assertions**.
+
+---
+
+## 16. Web Security Audit & Bug Hunter (1 Des 2026)
+
+- Dashboard cybersecurity dark: score, critical/high/medium/low, grafik, riwayat scan.
+- Modul Bug Hunter & Pentest: reconnaissance, web app, database, security config, Laravel.
+- Target wajib terverifikasi; IP/localhost diblokir untuk mencegah SSRF.
+- Scan non-destruktif: GET/HEAD, payload jinak, tanpa brute force/DoS/delete data.
+- Temuan menyimpan endpoint, risiko, bukti aman, dampak, rekomendasi OWASP, status.
+- Progres terminal real-time, Stop Scan, retest, dan laporan PDF.
+- Panduan: `docs/PANDUAN-SECURITY-AUDIT.md`.
 

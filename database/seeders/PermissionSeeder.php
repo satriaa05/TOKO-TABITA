@@ -19,12 +19,13 @@ class PermissionSeeder extends Seeder
         'reports.view' => ['Lihat Laporan', 'Melihat laporan penjualan dan monitoring'],
         'users.manage' => ['Kelola Akun', 'Menambah, mengubah, dan menonaktifkan akun Admin'],
         'settings.manage' => ['Pengaturan Sistem', 'Mengatur identitas dan konfigurasi toko'],
+        'security.scan' => ['Web Security Audit', 'Menjalankan security scan & melihat laporan'],
     ];
 
     private const ADMIN = [
         'orders.view', 'orders.manage', 'payments.verify', 'shipments.manage',
         'products.manage', 'categories.manage', 'media.manage', 'reports.view',
-        'promotions.manage',
+        'promotions.manage', 'settings.manage', 'security.scan',
     ];
 
     public function run(): void

@@ -16,6 +16,7 @@ use App\Services\Security\Checks\ReconnaissanceCheck;
 use App\Services\Security\Checks\SecurityConfigCheck;
 use App\Services\Security\Checks\WebApplicationCheck;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 /**
@@ -42,9 +43,13 @@ class SecurityScanService
             'url' => rtrim($data['url'], '/'),
             'host' => $host,
             'verification_token' => 'tabita-verify-'.Str::random(32),
-            'verified_at' => $this->isSelfHost($host) ? now() : null,
+            'verified_at' => $this->isOwnHost($host) ? now() : null,
             'is_active' => true,
         ]);
+
+        if ($target->isVerified()) {
+            $this->writeVerificationFile($target);
+        }
 
         $this->audit($user, 'security.target.create', 'Target '.$target->host.' didaftarkan.');
 
@@ -55,6 +60,11 @@ class SecurityScanService
     {
         if ($target->isVerified()) {
             return true;
+        }
+
+        // Untuk host milik sendiri (termasuk tunnel aktif), buat file bukti otomatis.
+        if ($this->isOwnHost($target->host)) {
+            $this->writeVerificationFile($target);
         }
 
         $response = $this->fetch($target, '/.well-known/tabita-security-verify.txt');
@@ -205,6 +215,56 @@ class SecurityScanService
     public function isSelfTarget(SecurityScanTarget $target): bool
     {
         return $this->isSelfHost($target->host);
+    }
+
+    /**
+     * Host yang masih dianggap "milik sendiri":
+     - APP_URL,
+     - host request saat ini,
+     - host tunnel aktif dari state file scripts/tunnel-lokal.ps1.
+     */
+    public function isOwnHost(string $host): bool
+    {
+        if ($this->isSelfHost($host)) {
+            return true;
+        }
+
+        $requestHost = strtolower((string) request()?->getHost());
+
+        if ($requestHost !== '' && strcasecmp($host, $requestHost) === 0) {
+            return true;
+        }
+
+        $state = sys_get_temp_dir().'/tabita-tunnel-url.txt';
+
+        if (is_file($state)) {
+            $tunnelHost = strtolower((string) parse_url(trim((string) file_get_contents($state)), PHP_URL_HOST));
+
+            if ($tunnelHost !== '' && strcasecmp($host, $tunnelHost) === 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function writeVerificationFile(SecurityScanTarget $target): bool
+    {
+        if (! $this->isOwnHost($target->host)) {
+            return false;
+        }
+
+        $directory = public_path('.well-known');
+        $path = $directory.'/tabita-security-verify.txt';
+
+        try {
+            File::ensureDirectoryExists($directory, 0755, true);
+            File::put($path, $target->verification_token);
+
+            return true;
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     public function isSelfHost(string $host): bool

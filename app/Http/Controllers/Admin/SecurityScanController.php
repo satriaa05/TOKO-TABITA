@@ -88,7 +88,7 @@ class SecurityScanController extends Controller
             return back()->with('success', 'Kepemilikan target terverifikasi.');
         }
 
-        return back()->with('error', 'Token verifikasi belum ditemukan di '.$target->host.'/.well-known/tabita-security-verify.txt');
+        return back()->with('error', 'Verifikasi gagal. Pastikan file https://'.$target->host.'/.well-known/tabita-security-verify.txt berisi token: '.$target->verification_token);
     }
 
     public function createScan(SecurityScanTarget $target): View

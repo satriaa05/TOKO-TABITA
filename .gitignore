@@ -2,6 +2,7 @@
 *.sqlite
 *.sqlite3
 /toko_tabita
+/public/.well-known/tabita-security-verify.txt
 .DS_Store
 .env
 .env.backup

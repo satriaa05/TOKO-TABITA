@@ -19,7 +19,9 @@ atau website yang sudah memberikan izin pengujian.
    - buat file `https://domain-anda/.well-known/tabita-security-verify.txt`,
    - isi dengan token yang ditampilkan di tabel target,
    - klik **Verifikasi**.
-5. Klik **Mulai Scan** hanya setelah status **TERVERIFIKASI**.
+5. Untuk host tunnel aktif (`*.trycloudflare.com` yang tercatat di state file),
+   sistem membuat file verifikasi tersebut otomatis di `public/.well-known/`.
+6. Klik **Mulai Scan** hanya setelah status **TERVERIFIKASI**.
 
 Alamat IP, `localhost`, dan metadata cloud ditolak untuk mencegah SSRF.
 

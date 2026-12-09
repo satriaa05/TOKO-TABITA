@@ -243,6 +243,10 @@ class RouteHealthMatrixTest extends TestCase
             'security scan detail' => '/security/scans/1',
             'security scan logs' => '/security/scans/1/logs',
             'security scan report' => '/security/scans/1/report',
+            'csa public' => '/csa',
+            'csa report' => '/csa/report',
+            'csa video' => '/csa/video',
+            'csa database export' => '/csa/database-export',
         ];
     }
 

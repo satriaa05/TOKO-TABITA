@@ -378,4 +378,19 @@ class StoreProfile
 
         return (string) ($etas[$key] ?? $etas['default'] ?? '5-7 hari');
     }
+
+    public function csaStudentName(): string
+    {
+        return (string) $this->get('csa_student_name', config('csa.student_name'));
+    }
+
+    public function csaStudentNim(): string
+    {
+        return (string) $this->get('csa_student_nim', config('csa.student_nim'));
+    }
+
+    public function csaCourseName(): string
+    {
+        return (string) $this->get('csa_course_name', config('csa.course_name'));
+    }
 }

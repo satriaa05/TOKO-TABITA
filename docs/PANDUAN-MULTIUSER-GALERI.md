@@ -84,7 +84,7 @@ cd "C:\Users\LENOVO\Documents\TOKO TABITA"
 & 'C:\Users\LENOVO\php-8.5-gd\php.exe' artisan test
 ```
 
-Hasil terakhir: **195 test, 195 passed, 945 assertions**.
+Hasil terakhir: **200 test, 200 passed, 971 assertions**.
 
 Uji konkurensi HTTP sungguhan:
 

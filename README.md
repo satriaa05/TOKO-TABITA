@@ -1,58 +1,175 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tabita Modiste — E-Commerce + Web Security Audit
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website Laravel untuk **Tabita Modiste**: toko garment wanita dengan checkout multi-user aman,
+pembayaran terverifikasi, pengiriman terlacak, promo otomatis, galeri warna, dashboard Admin/Owner,
+serta modul **Web Security Audit & Bug Hunter** untuk tugas keamanan web.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Teknologi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Lapisan | Teknologi |
+|---|---|
+| Backend | Laravel 12, PHP 8.4+, Eloquent/MySQL |
+| Frontend | Blade, Bootstrap 5, Vite, Leaflet |
+| Peta | OpenStreetMap + Nominatim + OSRM (tanpa API key) |
+| Payment | Midtrans (QRIS/e-wallet/VA) + transfer bank manual |
+| Shipping | Biteship (Grab, JNE, SiCepat) |
+| PDF | DomPDF |
+| Testing | PHPUnit (200 test / 971 assertion) |
+| Deploy | Shared hosting cPanel / Docker + queue worker |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Arsitektur: **Multi-tier** — Presentation (Blade) → Application (Controller/Service/Job) →
+Domain (Model/Enum/Middleware) → Database (MySQL).
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 2. Fitur Utama
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Storefront & transaksi
+- Katalog, detail produk, keranjang per user/session.
+- Checkout dengan alamat tersimpan/baru, kode pos, voucher, promo.
+- Invoice unik + idempotensi; stok varian **warna × ukuran** dikunci dengan `lockForUpdate`.
+- Restock otomatis saat pembayaran gagal/expired/refund, dijaga `stock_released_at`.
+- Promo otomatis berdasarkan tanggal: harga lama dicoret di beranda, katalog, detail, cart, checkout.
+- Galeri foto per warna: swatch, swipe, indikator foto, thumbnail warna.
+- Tracking: timeline scan, peta Leaflet, Riwayat Lokasi, polling scan tiap 5 menit.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Pembayaran & pengiriman
+- Transfer bank: **BCA 7963069288 a.n. RETNO ADWIANTI**, verifikasi bukti oleh Admin.
+- QRIS/GoPay/OVO/DANA/ShopeePay/VA tampil sebagai **Segera Hadir** sebelum API; aktif otomatis
+  setelah `MIDTRANS_SERVER_KEY` diisi.
+- Webhook terverifikasi & idempoten; status PAID hanya dari webhook/Admin.
+- Kurir Grab/JNE/SiCepat, Reguler/Instan, ongkir maks Rp17.000, gratis ≥ Rp300.000.
+- Estimasi instan format jam (`1-3 jam`), bisa diatur Owner.
 
-## Agentic Development
+### Admin & Owner
+- Role/permission di sisi server (`role:`, `permission:`), default deny.
+- Admin: pesanan, pembayaran, pengiriman, produk, promo sesuai izin.
+- Owner: akses penuh, termasuk user, settings, metode pembayaran, security audit, laporan.
+- Jejak Audit, PDF invoice, dan laporan transaksi.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Web Security Audit & Bug Hunter
+- Dashboard dark cybersecurity: Security Score 0–100, severity, grafik, riwayat.
+- 5 modul pemeriksaan: Reconnaissance, Web Application, Database, Security Configuration, Laravel.
+- Target wajib diverifikasi; IP/localhost ditolak untuk mencegah SSRF.
+- Non-destruktif: GET/HEAD, payload jinak, tanpa brute force/DoS/delete data.
+- Terminal progres real-time, Stop Scan, retest, PDF report.
+- Bukti di-redact: tidak menyimpan password, token, API key, email, atau telepon.
+
+### Modul kampus (CSA/UAS/IP)
+- Halaman publik read-only: `/csa`.
+- PDF UAS: `/csa/report` (arsitektur MVC, error log, trigger DB, dokumentasi sistem, skalabilitas).
+- Slide video IP: `/csa/video`, naskah: `docs/IP-VIDEO-SCRIPT.md`.
+- Export DB ter-redact: Owner → `/csa/database-export`.
+- Identitas diatur Owner → Pengaturan Bisnis atau env `CSA_STUDENT_NAME`, `CSA_STUDENT_NIM`, `CSA_COURSE_NAME`.
+
+---
+
+## 3. Hak Akses Ringkas
+
+| Role | Akses utama |
+|---|---|
+| Customer | Katalog, cart, checkout, pembayaran, tracking, notifikasi milik sendiri |
+| Admin | Pesanan, verifikasi bayar, pengiriman, produk, promo sesuai permission |
+| Owner | Semua modul + user + settings + security audit + CSA export |
+
+Pembeli tidak bisa membuka pesanan pembeli lain; Admin tidak mendapat hak Owner tanpa izin.
+
+---
+
+## 4. Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --force
+php artisan db:seed --class=PermissionSeeder --force
+php artisan db:seed --class=PaymentChannelSeeder --force
+php artisan storage:link
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Untuk produksi shared hosting, ikuti `docs/DEPLOY-SHARED-HOSTING.md`.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 5. Konfigurasi penting
 
-## Code of Conduct
+```env
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://domain-anda
+DB_CONNECTION=mysql
+MAIL_MAILER=resend
+RESEND_API_KEY=
+MIDTRANS_SERVER_KEY=
+MIDTRANS_CLIENT_KEY=
+BITESHIP_API_KEY=
+BITESHIP_WEBHOOK_TOKEN=
+SECURITY_SCAN_SYNC=false
+CSA_STUDENT_NAME="Nama Mahasiswa"
+CSA_STUDENT_NIM="000000000"
+CSA_COURSE_NAME="Mata Kuliah"
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+`MIDTRANS_*`, `RESEND_API_KEY`, dan Biteship live masih perlu diisi untuk integrasi produksi.
+Sebelum itu, metode otomatis tampil sebagai “Segera Hadir” dan email masih `log`.
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 6. Testing
 
-## License
+```bash
+php artisan view:clear
+php artisan test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Hasil terakhir: **200 test, 200 passed, 971 assertions**.
+
+---
+
+## 7. Dokumentasi
+
+| File | Isi |
+|---|---|
+| `docs/RINGKASAN-PERCAKAPAN.md` | Ringkasan seluruh percakapan & keputusan |
+| `docs/LAPORAN-AUDIT-PERBAIKAN.md` | Daftar perbaikan & error yang teratasi |
+| `docs/LAPORAN-TESTING.md` | Status PASS/BLOCKED & command test |
+| `docs/PANDUAN-MULTIUSER-GALERI.md` | Cart, stok, varian, galeri, konkurensi |
+| `docs/PANDUAN-SECURITY-AUDIT.md` | Modul Bug Hunter & target verification |
+| `docs/PANDUAN-TUNNEL-LOKAL.md` | Cloudflare Tunnel + webhook lokal |
+| `docs/PANDUAN-PETA-GRATIS.md` | Leaflet/OSM/Nominatim/OSRM |
+| `docs/DEPLOY-SHARED-HOSTING.md` | Deploy cPanel/Rumahweb |
+| `docs/IP-VIDEO-SCRIPT.md` | Naskah narasi video IP |
+| `docs/env.production.example` | Template .env produksi |
+
+---
+
+## 8. Pengumpulan Tugas
+
+1. Upload folder/repository code ke Drive.
+2. Download `tabita-modiste-csa-db.sql` dari Owner → `/csa/database-export`.
+3. Download `UAS-Tabita-Modiste.pdf` dari `/csa/report`.
+4. Rekam `/csa/video` dengan naskah `docs/IP-VIDEO-SCRIPT.md`, upload ke Drive.
+5. Kumpulkan link Drive di Cyber.
+
+> Halaman `/csa` adalah **read only** untuk publik. Tidak ada aksi tulis di sana.
+
+---
+
+## 9. Catatan kejujuran
+
+- QRIS/e-wallet/VA belum live sampai kredensial Midtrans diisi.
+- Email belum masuk inbox sampai `MAIL_MAILER=resend` + `RESEND_API_KEY` aktif.
+- Biteship masih bisa dalam mode testing; saldo/top up perlu diverifikasi di dashboard.
+- GPS kurir live tidak tersedia untuk JNE/SiCepat; peta menampilkan **titik scan nyata**, bukan pergerakan palsu.
+- Security scan tidak melakukan eksploitasi aktif; temuan bersifat potensial dan perlu konfirmasi manual.
+
+---
+
+## 10. Lisensi
+
+Kode aplikasi dibuat untuk kebutuhan proyek Tabita Modiste dan tugas mata kuliah.

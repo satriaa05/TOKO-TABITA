@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\ShipmentController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CsaController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\Owner\MonitoringController;
 use App\Http\Controllers\Owner\OwnerDashboardController;
@@ -52,6 +53,15 @@ Route::middleware('guest')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::get('/', [StoreController::class, 'home'])->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| Laporan CSA / UAS - akses baca publik
+|--------------------------------------------------------------------------
+*/
+Route::get('csa', [CsaController::class, 'index'])->name('csa.public');
+Route::get('csa/report', [CsaController::class, 'report'])->name('csa.report');
+Route::get('csa/video', [CsaController::class, 'video'])->name('csa.video');
 
 /*
 |--------------------------------------------------------------------------
@@ -333,6 +343,10 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::get('scans/{scan}/report', [SecurityScanController::class, 'report'])->name('scans.report');
             Route::post('findings/{finding}/status', [SecurityScanController::class, 'updateFinding'])->name('findings.status');
         });
+
+    Route::get('csa/database-export', [CsaController::class, 'export'])
+        ->middleware(['role:admin,owner', 'permission:settings.manage'])
+        ->name('csa.export');
 
     /*
     |----------------------------------------------------------------------

@@ -61,6 +61,7 @@ Route::get('/', [StoreController::class, 'home'])->name('home');
 */
 Route::get('csa', [CsaController::class, 'index'])->name('csa.public');
 Route::get('csa/report', [CsaController::class, 'report'])->name('csa.report');
+Route::get('csa/penetration-report', [CsaController::class, 'penetrationReport'])->name('csa.penetration-report');
 Route::get('csa/video', [CsaController::class, 'video'])->name('csa.video');
 
 /*

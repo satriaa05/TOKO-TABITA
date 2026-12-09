@@ -87,3 +87,11 @@ Semua nilai sensitif di-redact sebelum disimpan.
 - Temuan bersifat **potensi** dan perlu konfirmasi manual bila diperlukan.
 - Pemeriksaan Laravel internal hanya berlaku jika target adalah aplikasi ini sendiri.
 - Website tidak serta-merta "aman" hanya karena score tinggi; scan tidak mencakup semua kasus manual.
+
+## 9. Laporan untuk tugas
+
+- PDF UAS: `/csa/report`
+- PDF Penetration Test & Hasil Perbaikan: `/csa/penetration-report`
+- File: `Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf`
+- Isi: target, score, metodologi 5 modul, temuan, bukti aman, OWASP, status perbaikan/retest,
+  dan perkembangan skor. Semua nilai sensitif tetap di-redact.

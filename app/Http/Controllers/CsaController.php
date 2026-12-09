@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\Csa\CsaDatabaseExportService;
+use App\Services\Security\SecurityReportService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -13,7 +14,10 @@ use Illuminate\View\View;
  */
 class CsaController extends Controller
 {
-    public function __construct(private readonly CsaDatabaseExportService $exporter) {}
+    public function __construct(
+        private readonly CsaDatabaseExportService $exporter,
+        private readonly SecurityReportService $reports,
+    ) {}
 
     public function index(): View
     {
@@ -53,6 +57,29 @@ class CsaController extends Controller
             'studentName' => store_profile()->csaStudentName(),
             'studentNim' => store_profile()->csaStudentNim(),
         ]);
+    }
+
+    public function penetrationReport()
+    {
+        $profile = store_profile();
+        $scan = \App\Models\SecurityScan::query()
+            ->with(['target', 'user'])
+            ->whereNotNull('score')
+            ->latest()
+            ->first();
+        $history = \App\Models\SecurityScan::query()
+            ->whereNotNull('score')
+            ->latest()
+            ->limit(8)
+            ->get(['id', 'score', 'type', 'created_at', 'parent_scan_id']);
+
+        return $this->reports->remediation(
+            $scan,
+            $history,
+            $profile->csaStudentName(),
+            $profile->csaStudentNim(),
+            $profile->csaCourseName(),
+        )->download('Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf');
     }
 
     public function export(): Response

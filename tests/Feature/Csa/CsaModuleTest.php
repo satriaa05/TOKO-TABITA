@@ -42,6 +42,10 @@ class CsaModuleTest extends TestCase
         $this->get(route('csa.report'))
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
+
+        $this->get(route('csa.penetration-report'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
     }
 
     public function test_tamu_tidak_bisa_export_database(): void

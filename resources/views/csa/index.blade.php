@@ -20,6 +20,9 @@
                 <a href="{{ route('csa.report') }}" class="st-btn">
                     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Download PDF UAS
                 </a>
+                <a href="{{ route('csa.penetration-report') }}" class="st-btn st-btn-outline">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i> PDF Penetration Test
+                </a>
                 <a href="{{ route('csa.video') }}" class="st-btn st-btn-outline">
                     <i class="bi bi-play-btn" aria-hidden="true"></i> Slide Video IP
                 </a>
@@ -81,7 +84,8 @@
                     <ol class="small mb-0">
                         <li>Code: upload folder project / repository ke Drive.</li>
                         <li>Database export: <code>tabita-modiste-csa-db.sql</code> (Owner → Pengaturan).</li>
-                        <li>PDF: <code>UAS-Tabita-Modiste.pdf</code> (tombol di atas).</li>
+                        <li>PDF UAS: <code>UAS-Tabita-Modiste.pdf</code> (tombol di atas).</li>
+                        <li>PDF Penetration Test &amp; perbaikan: <code>Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf</code>.</li>
                         <li>Video IP: gunakan slide di halaman ini lalu screen-record.</li>
                         <li>Kumpulkan link Drive di Cyber.</li>
                     </ol>

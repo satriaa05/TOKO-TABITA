@@ -29,4 +29,43 @@ class SecurityReportService
 
         return $path;
     }
+
+    /**
+     * Laporan penetration test + hasil perbaikan (untuk tugas IP/CSA).
+     * Menggabungkan scan terakhir dengan scan sebelumnya/retest.
+     *
+     * @param  \Illuminate\Support\Collection<int, SecurityScan>  $history
+     */
+    public function remediation(
+        ?SecurityScan $scan,
+        $history,
+        string $studentName,
+        string $studentNim,
+        string $courseName,
+    ) {
+        $previous = null;
+        $previousFindings = collect();
+        $findings = collect();
+
+        if ($scan !== null) {
+            $scan->loadMissing(['target', 'user', 'findings']);
+            $findings = $scan->findings()->orderBy('severity')->get();
+
+            if ($scan->parent_scan_id !== null) {
+                $previous = SecurityScan::query()->with('findings')->find($scan->parent_scan_id);
+                $previousFindings = $previous?->findings ?? collect();
+            }
+        }
+
+        return Pdf::loadView('security.remediation-report', [
+            'scan' => $scan,
+            'previous' => $previous,
+            'findings' => $findings,
+            'previousFindings' => $previousFindings,
+            'history' => $history,
+            'studentName' => $studentName,
+            'studentNim' => $studentNim,
+            'courseName' => $courseName,
+        ])->setPaper('a4', 'portrait');
+    }
 }

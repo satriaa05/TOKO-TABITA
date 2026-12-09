@@ -198,7 +198,7 @@ tests/Feature/... (lihat daftar di bagian 4)
 cd "C:\Users\LENOVO\Documents\TOKO TABITA"
 php -v                       # harus 8.5.x
 npm run build                # sudah pernah dijalankan; public/build ada
-php artisan test             # 200 passed, 971 assertions
+php artisan test             # 200 passed, 975 assertions
 php artisan view:clear
 php artisan serve
 npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhook
@@ -260,7 +260,7 @@ npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhoo
 - Scheduler `payments:sync-pending` menutup celah webhook yang tidak sampai.
 - Permission default-deny; Admin tanpa `role_permissions` tidak mendapat akses.
 - Jejak Audit tersedia di `/admin/audit-log` untuk Admin & Owner.
-- Test: **200 passed / 971 assertions**.
+- Test: **200 passed / 975 assertions**.
 
 ---
 
@@ -285,7 +285,7 @@ npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhoo
 - Owner bisa tambah/edit/hapus semua metode pembayaran di menu **Metode Pembayaran**.
 - Grab Instan tidak lagi error geocoding di area Semarang: ada fallback koordinat toko
   dan string asal yang dinormalisasi.
-- Test: **200 passed / 971 assertions**.
+- Test: **200 passed / 975 assertions**.
 
 ---
 
@@ -310,5 +310,5 @@ npx cloudflared tunnel --url http://localhost:8000   # HTTPS gratis untuk webhoo
 - Slide video `/csa/video` + naskah `docs/IP-VIDEO-SCRIPT.md`.
 - Identitas placeholder diatur Owner → Pengaturan Bisnis.
 - README diganti dengan penjelasan lengkap website & checklist pengumpulan.
-- Test: **200 passed / 971 assertions**.
+- Test: **200 passed / 975 assertions**.
 

@@ -16,7 +16,7 @@ serta modul **Web Security Audit & Bug Hunter** untuk tugas keamanan web.
 | Payment | Midtrans (QRIS/e-wallet/VA) + transfer bank manual |
 | Shipping | Biteship (Grab, JNE, SiCepat) |
 | PDF | DomPDF |
-| Testing | PHPUnit (200 test / 971 assertion) |
+| Testing | PHPUnit (200 test / 975 assertion) |
 | Deploy | Shared hosting cPanel / Docker + queue worker |
 
 Arsitektur: **Multi-tier** — Presentation (Blade) → Application (Controller/Service/Job) →
@@ -127,7 +127,7 @@ php artisan view:clear
 php artisan test
 ```
 
-Hasil terakhir: **200 test, 200 passed, 971 assertions**.
+Hasil terakhir: **200 test, 200 passed, 975 assertions**.
 
 ---
 
@@ -153,8 +153,9 @@ Hasil terakhir: **200 test, 200 passed, 971 assertions**.
 1. Upload folder/repository code ke Drive.
 2. Download `tabita-modiste-csa-db.sql` dari Owner → `/csa/database-export`.
 3. Download `UAS-Tabita-Modiste.pdf` dari `/csa/report`.
-4. Rekam `/csa/video` dengan naskah `docs/IP-VIDEO-SCRIPT.md`, upload ke Drive.
-5. Kumpulkan link Drive di Cyber.
+4. Download `Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf` dari `/csa/penetration-report`.
+5. Rekam `/csa/video` dengan naskah `docs/IP-VIDEO-SCRIPT.md`, upload ke Drive.
+6. Kumpulkan link Drive di Cyber.
 
 > Halaman `/csa` adalah **read only** untuk publik. Tidak ada aksi tulis di sana.
 

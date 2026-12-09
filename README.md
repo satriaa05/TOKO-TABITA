@@ -1,84 +1,36 @@
-# Tabita Modiste — E-Commerce + Web Security Audit
+# Tabita Modiste
 
-Website Laravel untuk **Tabita Modiste**: toko garment wanita dengan checkout multi-user aman,
-pembayaran terverifikasi, pengiriman terlacak, promo otomatis, galeri warna, dashboard Admin/Owner,
-serta modul **Web Security Audit & Bug Hunter** untuk tugas keamanan web.
+E-commerce garment wanita berbasis Laravel dengan checkout multi-user aman, pembayaran terverifikasi, pengiriman terlacak, promo otomatis, galeri warna, dashboard Admin/Owner, dan modul **Web Security Audit & Bug Hunter**.
 
----
+## Teknologi utama
 
-## 1. Teknologi
+Laravel 12 · PHP 8.4+ · MySQL · Blade/Bootstrap · Leaflet + OpenStreetMap · Midtrans · Biteship · DomPDF.
 
-| Lapisan | Teknologi |
-|---|---|
-| Backend | Laravel 12, PHP 8.4+, Eloquent/MySQL |
-| Frontend | Blade, Bootstrap 5, Vite, Leaflet |
-| Peta | OpenStreetMap + Nominatim + OSRM (tanpa API key) |
-| Payment | Midtrans (QRIS/e-wallet/VA) + transfer bank manual |
-| Shipping | Biteship (Grab, JNE, SiCepat) |
-| PDF | DomPDF |
-| Testing | PHPUnit (200 test / 975 assertion) |
-| Deploy | Shared hosting cPanel / Docker + queue worker |
+## Fitur penting
 
-Arsitektur: **Multi-tier** — Presentation (Blade) → Application (Controller/Service/Job) →
-Domain (Model/Enum/Middleware) → Database (MySQL).
+- Cart & checkout per akun/session; invoice unik; stok **warna × ukuran** dikunci saat checkout.
+- Transfer BCA terverifikasi Admin; QRIS/e-wallet/VA siap API Midtrans.
+- Kurir Grab/JNE/SiCepat, Reguler/Instan, tracking scan & peta gratis.
+- Promo otomatis: harga lama dicoret di katalog/detail/cart/checkout.
+- Galeri foto per warna (swatch, swipe, thumbnail warna).
+- Role Admin/Owner + permission sisi server; pembeli tidak bisa lihat pesanan orang lain.
+- Security Audit: score 0–100, 15 jenis pemeriksaan, evidence aman, PDF, retest.
+- Halaman CSA read-only `/csa`, PDF UAS, PDF penetration test, slide video IP, export DB ter-redact.
 
----
+## Akun & password
 
-## 2. Fitur Utama
+> Kredensial default dari seeder. **Ganti sebelum produksi.**
 
-### Storefront & transaksi
-- Katalog, detail produk, keranjang per user/session.
-- Checkout dengan alamat tersimpan/baru, kode pos, voucher, promo.
-- Invoice unik + idempotensi; stok varian **warna × ukuran** dikunci dengan `lockForUpdate`.
-- Restock otomatis saat pembayaran gagal/expired/refund, dijaga `stock_released_at`.
-- Promo otomatis berdasarkan tanggal: harga lama dicoret di beranda, katalog, detail, cart, checkout.
-- Galeri foto per warna: swatch, swipe, indikator foto, thumbnail warna.
-- Tracking: timeline scan, peta Leaflet, Riwayat Lokasi, polling scan tiap 5 menit.
+| Role | Email / Username | Password | Akses |
+|---|---|---|---|
+| Owner | `owner@tokotabita.test` | `Tabita-Owner-123` | Akses penuh: user, pengaturan, produk, promo, security audit |
+| Admin | `admin@tokotabita.test` | `Tabita-Admin-123` | Pesanan, pembayaran, pengiriman, produk, promo sesuai permission |
+| Customer (uji) | `sim.bayar@tokotabita.test` | `SimBayar-123` | Beranda, katalog, cart, checkout, tracking, notifikasi sendiri |
+| Customer (uji) | `cart.verify@tokotabita.test` | `CartVerify-123` | Akun uji keranjang/checkout |
 
-### Pembayaran & pengiriman
-- Transfer bank: **BCA 7963069288 a.n. RETNO ADWIANTI**, verifikasi bukti oleh Admin.
-- QRIS/GoPay/OVO/DANA/ShopeePay/VA tampil sebagai **Segera Hadir** sebelum API; aktif otomatis
-  setelah `MIDTRANS_SERVER_KEY` diisi.
-- Webhook terverifikasi & idempoten; status PAID hanya dari webhook/Admin.
-- Kurir Grab/JNE/SiCepat, Reguler/Instan, ongkir maks Rp17.000, gratis ≥ Rp300.000.
-- Estimasi instan format jam (`1-3 jam`), bisa diatur Owner.
+Pembeli baru bisa daftar via `/register` dengan role `customer`.
 
-### Admin & Owner
-- Role/permission di sisi server (`role:`, `permission:`), default deny.
-- Admin: pesanan, pembayaran, pengiriman, produk, promo sesuai izin.
-- Owner: akses penuh, termasuk user, settings, metode pembayaran, security audit, laporan.
-- Jejak Audit, PDF invoice, dan laporan transaksi.
-
-### Web Security Audit & Bug Hunter
-- Dashboard dark cybersecurity: Security Score 0–100, severity, grafik, riwayat.
-- 5 modul pemeriksaan: Reconnaissance, Web Application, Database, Security Configuration, Laravel.
-- Target wajib diverifikasi; IP/localhost ditolak untuk mencegah SSRF.
-- Non-destruktif: GET/HEAD, payload jinak, tanpa brute force/DoS/delete data.
-- Terminal progres real-time, Stop Scan, retest, PDF report.
-- Bukti di-redact: tidak menyimpan password, token, API key, email, atau telepon.
-
-### Modul kampus (CSA/UAS/IP)
-- Halaman publik read-only: `/csa`.
-- PDF UAS: `/csa/report` (arsitektur MVC, error log, trigger DB, dokumentasi sistem, skalabilitas).
-- Slide video IP: `/csa/video`, naskah: `docs/IP-VIDEO-SCRIPT.md`.
-- Export DB ter-redact: Owner → `/csa/database-export`.
-- Identitas diatur Owner → Pengaturan Bisnis atau env `CSA_STUDENT_NAME`, `CSA_STUDENT_NIM`, `CSA_COURSE_NAME`.
-
----
-
-## 3. Hak Akses Ringkas
-
-| Role | Akses utama |
-|---|---|
-| Customer | Katalog, cart, checkout, pembayaran, tracking, notifikasi milik sendiri |
-| Admin | Pesanan, verifikasi bayar, pengiriman, produk, promo sesuai permission |
-| Owner | Semua modul + user + settings + security audit + CSA export |
-
-Pembeli tidak bisa membuka pesanan pembeli lain; Admin tidak mendapat hak Owner tanpa izin.
-
----
-
-## 4. Instalasi
+## Instalasi singkat
 
 ```bash
 composer install
@@ -92,85 +44,39 @@ php artisan storage:link
 php artisan serve
 ```
 
-Untuk produksi shared hosting, ikuti `docs/DEPLOY-SHARED-HOSTING.md`.
-
----
-
-## 5. Konfigurasi penting
-
-```env
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://domain-anda
-DB_CONNECTION=mysql
-MAIL_MAILER=resend
-RESEND_API_KEY=
-MIDTRANS_SERVER_KEY=
-MIDTRANS_CLIENT_KEY=
-BITESHIP_API_KEY=
-BITESHIP_WEBHOOK_TOKEN=
-SECURITY_SCAN_SYNC=false
-CSA_STUDENT_NAME="Nama Mahasiswa"
-CSA_STUDENT_NIM="000000000"
-CSA_COURSE_NAME="Mata Kuliah"
-```
-
-`MIDTRANS_*`, `RESEND_API_KEY`, dan Biteship live masih perlu diisi untuk integrasi produksi.
-Sebelum itu, metode otomatis tampil sebagai “Segera Hadir” dan email masih `log`.
-
----
-
-## 6. Testing
+## Test
 
 ```bash
 php artisan view:clear
 php artisan test
 ```
 
-Hasil terakhir: **200 test, 200 passed, 975 assertions**.
+Hasil: **200 test, 200 passed, 975 assertions**.
 
----
+## Link penting
 
-## 7. Dokumentasi
-
-| File | Isi |
+| Kebutuhan | Path |
 |---|---|
-| `docs/RINGKASAN-PERCAKAPAN.md` | Ringkasan seluruh percakapan & keputusan |
-| `docs/LAPORAN-AUDIT-PERBAIKAN.md` | Daftar perbaikan & error yang teratasi |
-| `docs/LAPORAN-TESTING.md` | Status PASS/BLOCKED & command test |
-| `docs/PANDUAN-MULTIUSER-GALERI.md` | Cart, stok, varian, galeri, konkurensi |
-| `docs/PANDUAN-SECURITY-AUDIT.md` | Modul Bug Hunter & target verification |
-| `docs/PANDUAN-TUNNEL-LOKAL.md` | Cloudflare Tunnel + webhook lokal |
-| `docs/PANDUAN-PETA-GRATIS.md` | Leaflet/OSM/Nominatim/OSRM |
-| `docs/DEPLOY-SHARED-HOSTING.md` | Deploy cPanel/Rumahweb |
-| `docs/IP-VIDEO-SCRIPT.md` | Naskah narasi video IP |
-| `docs/env.production.example` | Template .env produksi |
+| Beranda | `/` |
+| Login | `/login` |
+| Dashboard Admin/Owner | `/dashboard` |
+| Security Audit | `/security` |
+| CSA read-only | `/csa` |
+| PDF UAS | `/csa/report` |
+| PDF Penetration Test | `/csa/penetration-report` |
+| Slide video IP | `/csa/video` |
+| Export DB (Owner/Admin) | `/csa/database-export` |
 
----
+## Pengumpulan tugas
 
-## 8. Pengumpulan Tugas
+1. Upload code/repository ke Drive.
+2. Download SQL dari `/csa/database-export`.
+3. Download PDF dari `/csa/report` dan `/csa/penetration-report`.
+4. Rekam `/csa/video` dengan naskah `docs/IP-VIDEO-SCRIPT.md`.
+5. Kumpulkan link Drive di Cyber.
 
-1. Upload folder/repository code ke Drive.
-2. Download `tabita-modiste-csa-db.sql` dari Owner → `/csa/database-export`.
-3. Download `UAS-Tabita-Modiste.pdf` dari `/csa/report`.
-4. Download `Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf` dari `/csa/penetration-report`.
-5. Rekam `/csa/video` dengan naskah `docs/IP-VIDEO-SCRIPT.md`, upload ke Drive.
-6. Kumpulkan link Drive di Cyber.
+## Catatan
 
-> Halaman `/csa` adalah **read only** untuk publik. Tidak ada aksi tulis di sana.
-
----
-
-## 9. Catatan kejujuran
-
-- QRIS/e-wallet/VA belum live sampai kredensial Midtrans diisi.
-- Email belum masuk inbox sampai `MAIL_MAILER=resend` + `RESEND_API_KEY` aktif.
-- Biteship masih bisa dalam mode testing; saldo/top up perlu diverifikasi di dashboard.
-- GPS kurir live tidak tersedia untuk JNE/SiCepat; peta menampilkan **titik scan nyata**, bukan pergerakan palsu.
-- Security scan tidak melakukan eksploitasi aktif; temuan bersifat potensial dan perlu konfirmasi manual.
-
----
-
-## 10. Lisensi
-
-Kode aplikasi dibuat untuk kebutuhan proyek Tabita Modiste dan tugas mata kuliah.
+- Midtrans/Resend/Biteship live masih perlu kredensial; sebelum itu metode otomatis tampil sebagai “Segera Hadir”.
+- Peta menampilkan **titik scan nyata**, bukan GPS kurir palsu.
+- Documentasi lengkap ada di folder `docs/`, terutama `docs/RINGKASAN-PERCAKAPAN.md`, `docs/LAPORAN-AUDIT-PERBAIKAN.md`, `docs/PANDUAN-SECURITY-AUDIT.md`, dan `docs/DEPLOY-SHARED-HOSTING.md`.

@@ -44,6 +44,12 @@ php artisan storage:link
 php artisan serve
 ```
 
+Untuk membuat ulang file PDF setelah identitas/scan berubah:
+
+```bash
+php artisan csa:generate-reports
+```
+
 ## Test
 
 ```bash
@@ -62,8 +68,8 @@ Hasil: **200 test, 200 passed, 975 assertions**.
 | Dashboard Admin/Owner | `/dashboard` |
 | Security Audit | `/security` |
 | CSA read-only | `/csa` |
-| PDF UAS | `/csa/report` |
-| PDF Penetration Test | `/csa/penetration-report` |
+| PDF UAS | `/csa/report` · `docs/UAS-Tabita-Modiste.pdf` |
+| PDF Penetration Test | `/csa/penetration-report` · `docs/Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf` |
 | Slide video IP | `/csa/video` |
 | Export DB (Owner/Admin) | `/csa/database-export` |
 

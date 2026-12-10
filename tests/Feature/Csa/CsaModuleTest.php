@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Csa;
 
-use App\Models\Setting;
 use App\Models\SystemErrorLog;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
@@ -21,9 +20,9 @@ class CsaModuleTest extends TestCase
 
     public function test_public_bisa_melihat_halaman_csa_secara_read_only(): void
     {
-        Setting::set('csa_student_name', 'Mahasiswa Uji');
-        Setting::set('csa_student_nim', '123456789');
-        Setting::set('csa_course_name', 'Keamanan Web');
+        config()->set('csa.student_name', 'Mahasiswa Uji');
+        config()->set('csa.student_nim', '123456789');
+        config()->set('csa.course_name', 'Keamanan Web');
 
         $response = $this->get(route('csa.public'))
             ->assertOk()
@@ -80,5 +79,32 @@ class CsaModuleTest extends TestCase
         $this->get(route('csa.public'))
             ->assertOk()
             ->assertSee('sales.payment_status');
+    }
+
+    public function test_halaman_login_tidak_menampilkan_email_dan_password_default(): void
+    {
+        $response = $this->get(route('login'))->assertOk();
+
+        $this->assertStringNotContainsString('Tabita-Admin-123', $response->getContent());
+        $this->assertStringNotContainsString('Tabita-Owner-123', $response->getContent());
+        $this->assertStringNotContainsString('Akun Uji Coba', $response->getContent());
+    }
+
+    public function test_pengaturan_owner_tidak_memiliki_field_identitas_uas(): void
+    {
+        $owner = User::factory()->owner()->create();
+        $response = $this->actingAs($owner)->get(route('owner.settings.index'))->assertOk();
+
+        $this->assertStringNotContainsString('csa_student_name', $response->getContent());
+        $this->assertStringNotContainsString('Identitas Laporan UAS', $response->getContent());
+    }
+
+    public function test_file_hasil_uas_tersedia_langsung_di_folder_hasil_uas(): void
+    {
+        $root = base_path('HASIL-UAS');
+
+        $this->assertFileExists($root.'/UAS-CSA.pdf');
+        $this->assertFileExists($root.'/UAS-IP-Penetration-Test.pdf');
+        $this->assertFileExists($root.'/database-export.sql');
     }
 }

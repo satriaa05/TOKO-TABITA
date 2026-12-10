@@ -15,6 +15,7 @@ use App\Models\Payment;
 use App\Models\PaymentTransaction;
 use App\Models\PaymentWebhookLog;
 use App\Models\Sale;
+use App\Models\SystemErrorLog;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -179,6 +180,12 @@ class PaymentService
 
             $locked->save();
 
+            $this->dbLog('sales.payment_status', 'Invoice '.$sale->invoice_number.' payment status changed', [
+                'sale_id' => $sale->id,
+                'old' => $oldStatus?->value,
+                'new' => PaymentStatus::Paid->value,
+            ]);
+
             $sale->payment_status = PaymentStatus::Paid->value;
             $sale->status = SaleStatus::Completed->value;
             $sale->paid_amount = (float) $sale->total;
@@ -260,6 +267,12 @@ class PaymentService
             $locked->failure_detail = $detail;
             $locked->save();
 
+            $this->dbLog('sales.payment_status', 'Invoice '.$sale->invoice_number.' payment status changed', [
+                'sale_id' => $sale->id,
+                'old' => $old?->value,
+                'new' => PaymentStatus::Failed->value,
+            ], 'warning');
+
             $sale->payment_status = PaymentStatus::Failed->value;
             $sale->save();
 
@@ -303,6 +316,12 @@ class PaymentService
             $locked->status = PaymentStatus::Expired->value;
             $locked->save();
 
+            $this->dbLog('sales.payment_status', 'Invoice '.$sale->invoice_number.' payment status changed', [
+                'sale_id' => $sale->id,
+                'old' => $old?->value,
+                'new' => PaymentStatus::Expired->value,
+            ], 'warning');
+
             $sale->payment_status = PaymentStatus::Expired->value;
             $sale->save();
 
@@ -345,6 +364,28 @@ class PaymentService
             $e->getMessage(),
             'webhook-error:'.Str::random(16)
         );
+
+        $this->dbLog(
+            'payment_webhook_log',
+            mb_substr($e->getMessage(), 0, 500),
+            ['order_id' => (string) ($payload['order_id'] ?? '')],
+            'error'
+        );
+    }
+
+    /** @param array<string, mixed> $context */
+    private function dbLog(string $source, string $message, array $context = [], string $level = 'info'): void
+    {
+        try {
+            SystemErrorLog::query()->create([
+                'level' => $level,
+                'source' => $source,
+                'message' => mb_substr($message, 0, 500),
+                'context' => $context,
+            ]);
+        } catch (\Throwable) {
+            // Database log tidak boleh menggagalkan pembayaran.
+        }
     }
 
     /** @param  array<string, mixed>  $payload */

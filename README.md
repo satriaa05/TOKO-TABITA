@@ -57,7 +57,7 @@ php artisan view:clear
 php artisan test
 ```
 
-Hasil: **200 test, 200 passed, 975 assertions**.
+Hasil: **203 test, 203 passed, 985 assertions**.
 
 ## Link penting
 
@@ -68,18 +68,16 @@ Hasil: **200 test, 200 passed, 975 assertions**.
 | Dashboard Admin/Owner | `/dashboard` |
 | Security Audit | `/security` |
 | CSA read-only | `/csa` |
-| PDF UAS | `/csa/report` · `docs/UAS-Tabita-Modiste.pdf` |
-| PDF Penetration Test | `/csa/penetration-report` · `docs/Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf` |
-| Slide video IP | `/csa/video` |
-| Export DB (Owner/Admin) | `/csa/database-export` |
+| UAS CSA (5 poin) | `/csa/report` · `HASIL-UAS/UAS-CSA.pdf` |
+| UAS IP (penetration test + perbaikan) | `/csa/penetration-report` · `HASIL-UAS/UAS-IP-Penetration-Test.pdf` |
+| Export DB (Owner/Admin) | `/csa/database-export` · `HASIL-UAS/database-export.sql` |
 
 ## Pengumpulan tugas
 
-1. Upload code/repository ke Drive.
-2. Download SQL dari `/csa/database-export`.
-3. Download PDF dari `/csa/report` dan `/csa/penetration-report`.
-4. Rekam `/csa/video` dengan naskah `docs/IP-VIDEO-SCRIPT.md`.
-5. Kumpulkan link Drive di Cyber.
+1. Buka folder Windows `C:\Users\LENOVO\Documents\TOKO TABITA\HASIL-UAS`.
+2. Upload `UAS-CSA.pdf`, `UAS-IP-Penetration-Test.pdf`, dan `database-export.sql` ke Drive.
+3. Ambil URL video dengan merekam `/csa/video` (naskah: `docs/IP-VIDEO-SCRIPT.md`).
+4. Kumpulkan link Drive + URL video di Cyber.
 
 ## Catatan
 

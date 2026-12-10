@@ -351,36 +351,6 @@
             </div>
         </div>
 
-        {{-- Identitas laporan kampus --}}
-        <div class="card mt-3">
-            <div class="card-header fw-semibold">
-                <i class="bi bi-mortarboard" aria-hidden="true"></i> Identitas Laporan UAS / CSA
-            </div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-12 col-md-4">
-                        <label for="csa_student_name" class="form-label small">Nama Mahasiswa</label>
-                        <input type="text" class="form-control form-control-sm" id="csa_student_name"
-                               name="csa_student_name" maxlength="150"
-                               value="{{ old('csa_student_name', $profile->csaStudentName()) }}">
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <label for="csa_student_nim" class="form-label small">NIM</label>
-                        <input type="text" class="form-control form-control-sm" id="csa_student_nim"
-                               name="csa_student_nim" maxlength="50"
-                               value="{{ old('csa_student_nim', $profile->csaStudentNim()) }}">
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <label for="csa_course_name" class="form-label small">Mata Kuliah</label>
-                        <input type="text" class="form-control form-control-sm" id="csa_course_name"
-                               name="csa_course_name" maxlength="150"
-                               value="{{ old('csa_course_name', $profile->csaCourseName()) }}">
-                    </div>
-                </div>
-                <div class="form-text mt-2">Identitas ini tampil di halaman CSA publik & PDF laporan UAS.</div>
-            </div>
-        </div>
-
         <div class="d-flex flex-wrap gap-2 mt-3">
             <button type="submit" class="btn btn-primary">
                 <i class="bi bi-save"></i> Simpan Pengaturan

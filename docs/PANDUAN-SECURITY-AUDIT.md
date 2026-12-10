@@ -92,6 +92,6 @@ Semua nilai sensitif di-redact sebelum disimpan.
 
 - PDF UAS: `/csa/report`
 - PDF Penetration Test & Hasil Perbaikan: `/csa/penetration-report`
-- File: `Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf`
+- File: `HASIL-UAS/UAS-IP-Penetration-Test.pdf`.
 - Isi: target, score, metodologi 5 modul, temuan, bukti aman, OWASP, status perbaikan/retest,
   dan perkembangan skor. Semua nilai sensitif tetap di-redact.

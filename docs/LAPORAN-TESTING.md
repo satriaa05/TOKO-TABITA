@@ -2,7 +2,7 @@
 
 > Tanggal: 18 November 2026  
 > Perintah (dengan GD): `& 'C:\Users\LENOVO\php-8.5-gd\php.exe' artisan test` di **PowerShell** — PHP **8.5.12 + GD aktif**.  
-> Hasil terakhir (19 November 2026): **200 test · 200 passed · 0 skipped · 975 assertions**  
+> Hasil terakhir (19 November 2026): **203 test · 203 passed · 0 skipped · 985 assertions**  
 > (mencakup state machine pembayaran, default-deny permission, dan audit log)
 
 ---
@@ -109,7 +109,7 @@ php artisan view:clear
 Ringkasan akhir akan muncul seperti:
 
 ```
-Tests: 200 passed (975 assertions)
+Tests: 203 passed (985 assertions)
 ```
 
 ---
@@ -258,7 +258,7 @@ tetapi tidak lagi ditampilkan ke pembeli di checkout.
 | Audit log setiap aktivitas | **PASS** | `AuditLog` di service/controller |
 
 Test baru: `tests/Feature/Security/SecurityAuditTest.php` (6 test).
-Total: **200 test / 975 assertions**.
+Total: **200 test / 985 assertions**.
 
 Panduan: `docs/PANDUAN-SECURITY-AUDIT.md`.
 
@@ -267,7 +267,7 @@ Panduan: `docs/PANDUAN-SECURITY-AUDIT.md`.
 ## 14. PDF Penetration Test & Hasil Perbaikan (9 Desember 2026) — PASS
 
 - Route publik read-only: `GET /csa/penetration-report`.
-- File: `Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf`.
+- File: `HASIL-UAS/UAS-IP-Penetration-Test.pdf`.
 - Isi: target, score, metodologi 5 modul, temuan, bukti aman, OWASP, dan tabel hasil perbaikan/retest.
 - Status perbaikan diambil dari `SecurityScanFinding` + `parent_scan_id`, bukan klaim manual.
 - Test: `CsaModuleTest` mengekspektasi HTTP 200 + `application/pdf`.

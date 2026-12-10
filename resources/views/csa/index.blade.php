@@ -84,8 +84,9 @@
                     <ol class="small mb-0">
                         <li>Code: upload folder project / repository ke Drive.</li>
                         <li>Database export: <code>tabita-modiste-csa-db.sql</code> (Owner → Pengaturan).</li>
-                        <li>PDF UAS: <code>UAS-Tabita-Modiste.pdf</code> (tombol di atas).</li>
-                        <li>PDF Penetration Test &amp; perbaikan: <code>Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf</code>.</li>
+                        <li>UAS CSA (5 poin): <code>HASIL-UAS/UAS-CSA.pdf</code>.</li>
+                        <li>UAS IP (point 3): <code>HASIL-UAS/UAS-IP-Penetration-Test.pdf</code>.</li>
+                        <li>Database: <code>HASIL-UAS/database-export.sql</code>.</li>
                         <li>Video IP: gunakan slide di halaman ini lalu screen-record.</li>
                         <li>Kumpulkan link Drive di Cyber.</li>
                     </ol>

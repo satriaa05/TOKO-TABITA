@@ -21,12 +21,10 @@ class CsaController extends Controller
 
     public function index(): View
     {
-        $profile = store_profile();
-
         return view('csa.index', [
-            'studentName' => $profile->csaStudentName(),
-            'studentNim' => $profile->csaStudentNim(),
-            'courseName' => $profile->csaCourseName(),
+            'studentName' => config('csa.student_name'),
+            'studentNim' => config('csa.student_nim'),
+            'courseName' => config('csa.course_name'),
             'errorLogs' => \App\Models\SystemErrorLog::query()->latest()->limit(5)->get(),
             'features' => [
                 'Multi-user cart & checkout dengan stok varian terkunci',
@@ -41,27 +39,28 @@ class CsaController extends Controller
 
     public function report()
     {
-        $profile = store_profile();
+        ini_set('memory_limit', '512M');
 
         return Pdf::loadView('csa.uas-report', [
-            'studentName' => $profile->csaStudentName(),
-            'studentNim' => $profile->csaStudentNim(),
-            'courseName' => $profile->csaCourseName(),
+            'studentName' => config('csa.student_name'),
+            'studentNim' => config('csa.student_nim'),
+            'courseName' => config('csa.course_name'),
             'errorLogs' => \App\Models\SystemErrorLog::query()->latest()->limit(10)->get(),
-        ])->setPaper('a4', 'portrait')->download('UAS-Tabita-Modiste.pdf');
+        ])->setPaper('a4', 'portrait')->download('UAS-CSA.pdf');
     }
 
     public function video(): View
     {
         return view('csa.video', [
-            'studentName' => store_profile()->csaStudentName(),
-            'studentNim' => store_profile()->csaStudentNim(),
+            'studentName' => config('csa.student_name'),
+            'studentNim' => config('csa.student_nim'),
         ]);
     }
 
     public function penetrationReport()
     {
-        $profile = store_profile();
+        ini_set('memory_limit', '512M');
+
         $scan = \App\Models\SecurityScan::query()
             ->with(['target', 'user'])
             ->whereNotNull('score')
@@ -76,10 +75,10 @@ class CsaController extends Controller
         return $this->reports->remediation(
             $scan,
             $history,
-            $profile->csaStudentName(),
-            $profile->csaStudentNim(),
-            $profile->csaCourseName(),
-        )->download('Penetration-Testing-Hasil-Perbaikan-Tabita-Modiste.pdf');
+            (string) config('csa.student_name'),
+            (string) config('csa.student_nim'),
+            (string) config('csa.course_name'),
+        )->download('UAS-IP-Penetration-Test.pdf');
     }
 
     public function export(): Response

@@ -44,5 +44,5 @@ Naskah di bawah dibacakan mengikuti nomor slide.
 - [ ] Upload video ke Drive.
 - [ ] Upload folder code / repository ke Drive.
 - [ ] Download `tabita-modiste-csa-db.sql` dari Owner → Pengaturan Bisnis.
-- [ ] Download `UAS-Tabita-Modiste.pdf` dari `/csa`.
+- [ ] Ambil `HASIL-UAS/UAS-CSA.pdf` (UAS CSA) dan `HASIL-UAS/UAS-IP-Penetration-Test.pdf` (UAS IP point 3).
 - [ ] Kumpulkan link Drive di Cyber.

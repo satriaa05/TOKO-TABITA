@@ -383,21 +383,6 @@
             box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
         }
 
-        /* Demo credentials card (local mode) */
-        .demo-badge-card {
-            margin-top: 1.25rem;
-            padding: 0.75rem 1rem;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px dashed rgba(255, 255, 255, 0.25);
-            border-radius: 10px;
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .demo-badge-card code {
-            color: #ffcdd2;
-        }
-
         /* Responsive Breakpoint */
         @media (max-width: 900px) {
             .login-split-container {
@@ -560,14 +545,6 @@
                     Login <i class="bi bi-arrow-right"></i>
                 </button>
             </form>
-
-            @if (app()->environment('local'))
-                <div class="demo-badge-card">
-                    <div class="fw-semibold mb-1"><i class="bi bi-info-circle me-1"></i> Akun Uji Coba:</div>
-                    <div>Admin: <code>admin@tokotabita.test</code> (Tabita-Admin-123)</div>
-                    <div>Owner: <code>owner@tokotabita.test</code> (Tabita-Owner-123)</div>
-                </div>
-            @endif
         </div>
     </div>
 </div>

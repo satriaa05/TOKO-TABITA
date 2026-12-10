@@ -1,5 +1,5 @@
 -- Tabita Modiste database export (CSA/UAS)
--- Generated 2026-12-10T23:40:15+07:00
+-- Generated 2026-12-11T00:30:16+07:00
 -- Data sensitif di-redact. Tidak untuk restore produksi.
 SET FOREIGN_KEY_CHECKS=0;
 
@@ -22,7 +22,7 @@ CREATE TABLE `audit_logs` (
   KEY `audit_logs_model_type_model_id_index` (`model_type`,`model_id`),
   KEY `audit_logs_action_index` (`action`),
   CONSTRAINT `audit_logs_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=120 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=122 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('1', '2', 'auth.login', 'App\\Models\\User', '2', 'Admin Toko Tabita berhasil login sebagai Administrator', 'null', 'null', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36', '2026-11-12 22:12:29', '2026-11-12 22:12:29');
 INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('2', '2', 'auth.login', 'App\\Models\\User', '2', 'Admin Toko Tabita berhasil login sebagai Administrator', 'null', 'null', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-16 09:34:08', '2026-11-16 09:34:08');
@@ -143,6 +143,8 @@ INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `
 INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('117', '2', 'promotion.update', 'App\\Models\\Promotion', '2', 'Promo "12.12" diperbarui.', '{"name": "11SALE2026", "type": "percent", "value": "10.00", "end_date": "2026-11-29T17:00:00.000000Z", "is_active": true, "start_date": "2026-11-19T17:00:00.000000Z", "min_purchase": "100000.00"}', '{"name": "12.12", "type": "percent", "value": "30.00", "end_date": "2026-12-31", "products": ["7", "5", "3", "4", "1", "2", "6"], "is_active": true, "start_date": "2026-12-01", "description": null, "min_purchase": "100000.00"}', 'null', 'null', '2026-12-08 01:18:16', '2026-12-08 01:18:16');
 INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('118', '3', 'auth.login', 'App\\Models\\User', '3', 'Retno Adwianti berhasil login sebagai Owner', 'null', 'null', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.147.0 Chrome/150.0.7871.250 Electron/43.8.9 Safari/537.36', '2026-12-10 22:24:25', '2026-12-10 22:24:25');
 INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('119', '3', 'setting.business_update', 'App\\Models\\Setting', 'null', 'Pengaturan bisnis (identitas toko, WhatsApp, Instagram, pembayaran) diperbarui Owner.', '{"store_name": "Tabita Modiste", "about_intro": null, "about_story": null, "about_title": "Tentang Tabita Modiste", "about_closure": null, "about_eyebrow": "Sejak 1999", "store_address": null, "store_tagline": "Fashion for Every You", "about_features": null, "shipping_zones": "{\\"jakarta\\":15000,\\"jawa_barat\\":20000,\\"jawa_tengah\\":25000,\\"jawa_timur\\":25000,\\"luar_jawa\\":35000}", "store_location": "Semarang, Jawa Tengah, Indonesia", "store_whatsapp": "628122518436", "payment_methods": "[\\"transfer\\",\\"qris\\",\\"visa\\",\\"mastercard\\"]", "shipping_max_cost": "20000", "store_description": "Garment premium, harga terjangkau sejak 1999.", "shipping_eta_zones": "{\\"jakarta\\":\\"1-2 hari\\",\\"jawa_barat\\":\\"2-3 hari\\",\\"jawa_tengah\\":\\"3-5 hari\\",\\"jawa_timur\\":\\"4-6 hari\\",\\"luar_jawa\\":\\"5-7 hari\\",\\"default\\":\\"5-7 hari\\"}", "store_instagram_url": null, "about_features_title": "Mengapa Tabita Modiste?", "shipping_eta_instant": "1-3 jam", "shipping_default_cost": "17000", "store_operating_hours": "Senin - Sabtu, 09.00 - 18.00 WIB", "shipping_free_threshold": "300000"}', '{"store_name": "Tabita Modiste", "about_intro": null, "about_story": null, "about_title": "Tentang Tabita Modiste", "about_closure": null, "about_eyebrow": "Sejak 1999", "store_address": null, "store_tagline": "Fashion for Every You", "about_features": null, "shipping_zones": "{\\"jakarta\\":15000,\\"jawa_barat\\":20000,\\"jawa_tengah\\":25000,\\"jawa_timur\\":25000,\\"luar_jawa\\":35000}", "store_latitude": "-6.9656495", "store_location": "Semarang, Jawa Tengah, Indonesia", "store_whatsapp": "628122518436", "csa_course_name": "Code Semantics and Algoritma", "csa_student_nim": "25.K1.0046", "payment_methods": ["transfer", "qris", "visa", "mastercard"], "store_longitude": "110.4271369", "csa_student_name": "Satria Purnama Aji", "shipping_max_cost": "20000", "store_description": "Garment premium, harga terjangkau sejak 1999.", "shipping_eta_zones": "{\\"jakarta\\":\\"1-2 hari\\",\\"jawa_barat\\":\\"2-3 hari\\",\\"jawa_tengah\\":\\"3-5 hari\\",\\"jawa_timur\\":\\"4-6 hari\\",\\"luar_jawa\\":\\"5-7 hari\\",\\"default\\":\\"5-7 hari\\"}", "store_instagram_url": null, "about_features_title": "Mengapa Tabita Modiste?", "shipping_eta_instant": "1-3 jam", "shipping_default_cost": "17000", "store_operating_hours": "Senin - Sabtu, 09.00 - 18.00 WIB", "shipping_free_threshold": "300000"}', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.147.0 Chrome/150.0.7871.250 Electron/43.8.9 Safari/537.36', '2026-12-10 22:38:26', '2026-12-10 22:38:26');
+INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('120', '3', 'security.target.create', 'App\\Models\\SecurityScan', 'null', 'Target deferred-needs-identifying-guy.trycloudflare.com didaftarkan.', 'null', 'null', '127.0.0.1', 'Symfony', '2026-12-11 00:29:19', '2026-12-11 00:29:19');
+INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `model_type`, `model_id`, `description`, `old_values`, `new_values`, `ip_address`, `user_agent`, `created_at`, `updated_at`) VALUES ('121', '3', 'security.scan.complete', 'App\\Models\\SecurityScan', 'null', 'Scan #1 selesai dengan score 89.', 'null', 'null', '127.0.0.1', 'Symfony', '2026-12-11 00:29:47', '2026-12-11 00:29:47');
 
 -- TABLE: cache
 CREATE TABLE `cache` (
@@ -924,7 +926,7 @@ CREATE TABLE `security_scan_findings` (
   KEY `security_scan_findings_status_index` (`status`),
   CONSTRAINT `security_scan_findings_first_seen_scan_id_foreign` FOREIGN KEY (`first_seen_scan_id`) REFERENCES `security_scans` (`id`) ON DELETE SET NULL,
   CONSTRAINT `security_scan_findings_scan_id_foreign` FOREIGN KEY (`scan_id`) REFERENCES `security_scans` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Data dilewati (sensitif/sementara).
 
@@ -940,7 +942,7 @@ CREATE TABLE `security_scan_logs` (
   PRIMARY KEY (`id`),
   KEY `security_scan_logs_scan_id_id_index` (`scan_id`,`id`),
   CONSTRAINT `security_scan_logs_scan_id_foreign` FOREIGN KEY (`scan_id`) REFERENCES `security_scans` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Data dilewati (sensitif/sementara).
 
@@ -961,10 +963,11 @@ CREATE TABLE `security_scan_targets` (
   KEY `security_scan_targets_user_id_is_active_index` (`user_id`,`is_active`),
   KEY `security_scan_targets_host_index` (`host`),
   CONSTRAINT `security_scan_targets_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `security_scan_targets` (`id`, `user_id`, `name`, `url`, `host`, `verification_token`, `verified_at`, `is_active`, `created_at`, `updated_at`) VALUES ('1', '3', 'unika', 'https://unika.ac.id', 'unika.ac.id', '[REDACTED]', 'null', '1', '2026-12-01 12:05:15', '2026-12-01 12:05:15');
 INSERT INTO `security_scan_targets` (`id`, `user_id`, `name`, `url`, `host`, `verification_token`, `verified_at`, `is_active`, `created_at`, `updated_at`) VALUES ('2', '3', 'Tabita Production', 'https://drinks-ages-utils-enable.trycloudflare.com', 'drinks-ages-utils-enable.trycloudflare.com', '[REDACTED]', '2026-12-01 12:20:25', '1', '2026-12-01 12:07:29', '2026-12-01 12:20:25');
+INSERT INTO `security_scan_targets` (`id`, `user_id`, `name`, `url`, `host`, `verification_token`, `verified_at`, `is_active`, `created_at`, `updated_at`) VALUES ('3', '3', 'Tabita Tunnel UAS', 'https://deferred-needs-identifying-guy.trycloudflare.com', 'deferred-needs-identifying-guy.trycloudflare.com', '[REDACTED]', '2026-12-11 00:29:19', '1', '2026-12-11 00:29:19', '2026-12-11 00:29:19');
 
 -- TABLE: security_scans
 CREATE TABLE `security_scans` (
@@ -992,8 +995,9 @@ CREATE TABLE `security_scans` (
   CONSTRAINT `security_scans_parent_scan_id_foreign` FOREIGN KEY (`parent_scan_id`) REFERENCES `security_scans` (`id`) ON DELETE SET NULL,
   CONSTRAINT `security_scans_target_id_foreign` FOREIGN KEY (`target_id`) REFERENCES `security_scan_targets` (`id`) ON DELETE CASCADE,
   CONSTRAINT `security_scans_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+INSERT INTO `security_scans` (`id`, `target_id`, `user_id`, `parent_scan_id`, `type`, `status`, `progress`, `score`, `summary`, `started_at`, `finished_at`, `stop_requested_at`, `error_message`, `created_at`, `updated_at`) VALUES ('1', '3', '3', 'null', 'full', 'completed', '100', '89', '{"tests": 11, "total": 3, "counts": {"low": 2, "high": 0, "info": 0, "medium": 1, "critical": 0}, "finished_at": "2026-12-11T00:29:47+07:00"}', '2026-12-11 00:29:19', '2026-12-11 00:29:47', 'null', 'null', '2026-12-11 00:29:19', '2026-12-11 00:29:47');
 
 -- TABLE: sessions
 CREATE TABLE `sessions` (
